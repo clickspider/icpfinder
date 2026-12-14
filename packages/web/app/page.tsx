@@ -4,6 +4,8 @@ import { Footer } from "../components/marketing/Footer";
 import { Hero } from "../components/marketing/Hero";
 import { HomeExplainer } from "../components/marketing/HomeExplainer";
 import { Nav } from "../components/marketing/Nav";
+import { HOME_UPDATED } from "../lib/content";
+import { homeJsonLd } from "../lib/content-jsonld";
 
 export default function MarketingLanding() {
   return (
@@ -14,6 +16,11 @@ export default function MarketingLanding() {
       >
         Skip to main content
       </a>
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD must be inline; content is static page data.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd(HOME_UPDATED)) }}
+      />
       <Nav />
       <main id="main" className="flex flex-1 flex-col justify-center">
         <Hero />

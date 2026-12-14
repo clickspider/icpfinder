@@ -9,7 +9,14 @@ export function articleJsonLd(
   headline: string,
   description: string,
   updated: string = CONTENT_UPDATED,
+  published: string = updated
 ) {
+  const maker = {
+    "@type": "Person",
+    "@id": `${MAKER.url}/#person`,
+    name: MAKER.name,
+    url: MAKER.url,
+  };
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -17,10 +24,24 @@ export function articleJsonLd(
     description,
     url: `${SITE_URL}${path}`,
     mainEntityOfPage: `${SITE_URL}${path}`,
-    datePublished: updated,
+    datePublished: published,
     dateModified: updated,
-    author: { "@type": "Person", name: MAKER.name, url: MAKER.url },
-    publisher: { "@id": `${SITE_URL}/#website` },
+    author: maker,
+    publisher: maker,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  };
+}
+
+/** schema.org WebPage for the home page, so its visible "Updated" date is machine-readable too. */
+export function homeJsonLd(updated: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/#webpage`,
+    url: SITE_URL,
+    dateModified: updated,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#app` },
   };
 }
 

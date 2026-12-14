@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-import { FAQS, KEY_FACTS } from "../../lib/content";
+import { FAQS, formatUpdated, HOME_UPDATED, KEY_FACTS } from "../../lib/content";
 
 const STEPS = [
   "Describe your product or paste its URL.",
@@ -81,6 +81,9 @@ export function HomeExplainer() {
           >
             vs Apollo and Clay
           </a>
+        </p>
+        <p className="mt-3 text-[13px] text-[color:var(--text-muted)]">
+          Updated <time dateTime={HOME_UPDATED}>{formatUpdated(HOME_UPDATED)}</time>
         </p>
       </div>
     </section>

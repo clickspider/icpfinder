@@ -2,7 +2,7 @@
 
 import type { Metadata } from "next";
 import { ContentPage } from "../../components/marketing/ContentPage";
-import { COMPARISON } from "../../lib/content";
+import { COMPARISON, CONTENT_PUBLISHED, CONTENT_UPDATED } from "../../lib/content";
 import { articleJsonLd } from "../../lib/content-jsonld";
 
 const PATH = "/alternatives";
@@ -22,7 +22,7 @@ export default function AlternativesPage() {
       eyebrow="compare"
       title={TITLE}
       lede="Apollo and Clay help sales teams reach an ICP they already know. icpfinder helps you find that ICP in the first place: from one product idea to 3 buyer archetypes, real companies and verified emails in about 30 seconds. It is free and open source (MIT)."
-      jsonLd={articleJsonLd(PATH, TITLE, DESCRIPTION)}
+      jsonLd={articleJsonLd(PATH, TITLE, DESCRIPTION, CONTENT_UPDATED, CONTENT_PUBLISHED)}
     >
       <h2>Comparison</h2>
       <div className="table-scroll">
