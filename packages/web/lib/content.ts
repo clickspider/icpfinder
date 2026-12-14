@@ -5,8 +5,14 @@
 // match the product: 3 archetypes, up to 5 verified emails per archetype
 // (15 per run), ~30s, Hunter free plan 25 searches/month. See docs/costs.md.
 
-/** Shown as "Updated Oct 2026" on every text page. Bump when copy changes. */
-export const CONTENT_UPDATED = "2026-10-21";
+/** Shown as "Updated <Mon YYYY>" on the FAQ and alternatives pages, /llms.txt and the .md mirrors. Bump when that copy changes. */
+export const CONTENT_UPDATED = "2026-11-01";
+/** Last copy change on the two guides (they do not read this file). */
+export const GUIDES_UPDATED = "2026-10-19";
+/** Last copy change on the home page (#76). */
+export const HOME_UPDATED = "2026-11-04";
+/** First publish date of the guides, alternatives and FAQ pages (#46). */
+export const CONTENT_PUBLISHED = "2026-10-19";
 
 export function formatUpdated(iso: string = CONTENT_UPDATED): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {

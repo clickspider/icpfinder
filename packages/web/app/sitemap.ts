@@ -1,25 +1,26 @@
 // SPDX-License-Identifier: MIT
 
 import type { MetadataRoute } from "next";
-import { CONTENT_UPDATED, PRICING_UPDATED } from "../lib/content";
+import { CONTENT_UPDATED, GUIDES_UPDATED, HOME_UPDATED, PRICING_UPDATED } from "../lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://icpfinder.dev";
-  const now = new Date();
-  const updated = new Date(`${CONTENT_UPDATED}T00:00:00Z`);
+  const day = (iso: string) => new Date(`${iso}T00:00:00Z`);
+  const updated = day(CONTENT_UPDATED);
+  // /find and /roadmap have no single copy date, so they carry no lastmod rather than a build-time one.
   return [
-    { url: `${base}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/find`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${base}/roadmap`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
+    { url: `${base}/`, lastModified: day(HOME_UPDATED), changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/find`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/roadmap`, changeFrequency: "weekly", priority: 0.6 },
     {
       url: `${base}/guides/find-your-icp`,
-      lastModified: updated,
+      lastModified: day(GUIDES_UPDATED),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${base}/guides/icp-vs-buyer-persona`,
-      lastModified: updated,
+      lastModified: day(GUIDES_UPDATED),
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -32,10 +33,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/faq`, lastModified: updated, changeFrequency: "monthly", priority: 0.7 },
     {
       url: `${base}/pricing`,
-      lastModified: new Date(`${PRICING_UPDATED}T00:00:00Z`),
+      lastModified: day(PRICING_UPDATED),
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    { url: `${base}/llms.txt`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${base}/llms.txt`, lastModified: updated, changeFrequency: "monthly", priority: 0.3 },
   ];
 }

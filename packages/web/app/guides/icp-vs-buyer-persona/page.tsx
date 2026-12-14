@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 import { ContentPage } from "../../../components/marketing/ContentPage";
+import { CONTENT_PUBLISHED, GUIDES_UPDATED } from "../../../lib/content";
 import { articleJsonLd } from "../../../lib/content-jsonld";
 
 const PATH = "/guides/icp-vs-buyer-persona";
@@ -21,7 +22,8 @@ export default function IcpVsPersonaGuide() {
       eyebrow="guide"
       title={TITLE}
       lede="An ideal customer profile (ICP) describes the company you should sell to. A buyer persona describes the person inside that company who feels the pain and signs off. Define the ICP first, then the persona."
-      jsonLd={articleJsonLd(PATH, TITLE, DESCRIPTION)}
+      updated={GUIDES_UPDATED}
+      jsonLd={articleJsonLd(PATH, TITLE, DESCRIPTION, GUIDES_UPDATED, CONTENT_PUBLISHED)}
     >
       <h2>Side by side</h2>
       <div className="table-scroll">

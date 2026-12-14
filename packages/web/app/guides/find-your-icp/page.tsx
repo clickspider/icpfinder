@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 import { ContentPage } from "../../../components/marketing/ContentPage";
+import { CONTENT_PUBLISHED, GUIDES_UPDATED } from "../../../lib/content";
 import { articleJsonLd } from "../../../lib/content-jsonld";
 
 const PATH = "/guides/find-your-icp";
@@ -21,7 +22,8 @@ export default function FindYourIcpGuide() {
       eyebrow="guide"
       title={TITLE}
       lede="Your ideal customer profile (ICP) is the type of company that feels your problem most, can pay for a fix, and can say yes fast. As a solo founder you do not have sales data yet, so you find it by testing a few guesses against real companies and real people."
-      jsonLd={articleJsonLd(PATH, TITLE, DESCRIPTION)}
+      updated={GUIDES_UPDATED}
+      jsonLd={articleJsonLd(PATH, TITLE, DESCRIPTION, GUIDES_UPDATED, CONTENT_PUBLISHED)}
     >
       <h2>The short answer</h2>
       <p>

@@ -2,6 +2,8 @@
 
 import { describe, expect, it } from "vitest";
 import { GET } from "../app/llms.txt/route";
+import { HOME_UPDATED } from "../lib/content";
+import { articleJsonLd, homeJsonLd } from "../lib/content-jsonld";
 import { makerLink, siteJsonLd } from "../lib/site";
 
 describe("/llms.txt", () => {
@@ -34,5 +36,15 @@ describe("makerLink", () => {
     expect(url.pathname).toBe("/lore/");
     expect(url.searchParams.get("utm_source")).toBe("icpfinder");
     expect(url.searchParams.get("utm_content")).toBe("footer-lore");
+  });
+});
+
+describe("dated JSON-LD", () => {
+  it("keeps publish and modify dates apart and names a Person publisher", () => {
+    const ld = articleJsonLd("/guides/x", "t", "d", "2026-11-01", "2026-10-19");
+    expect(ld.datePublished).toBe("2026-10-19");
+    expect(ld.dateModified).toBe("2026-11-01");
+    expect(ld.publisher["@type"]).toBe("Person");
+    expect(homeJsonLd(HOME_UPDATED).dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });
